@@ -168,7 +168,7 @@ func clear() -> void:
 
 
 ## 
-func has_Event_type_queued( Event_class_type: Variant ) -> bool:
+func has_event_type_queued( Event_class_type: Variant ) -> bool:
 	for Event in Event_queue:
 		if is_instance_of( Event, Event_class_type ):
 			return true
