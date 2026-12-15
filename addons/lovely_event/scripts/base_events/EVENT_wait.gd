@@ -1,20 +1,21 @@
-extends EVENT
+class_name Event_wait
+extends LoopingEvent
 ## waits X seconds before continuing queue.
-class_name EVENT_wait
 
-var wait_time : float;
+var wait_time: float
+var can_skip: bool
 
 ## waits [time] seconds before continuing queue.
-func _init( time : float = 1.0, skippable : bool = false ) -> void:
-	wait_time = time;
-	is_skippable = skippable;
-	super._init();
+func _init( time: float = 1.0, skippable: bool = false ) -> void:
+	wait_time = time
+	can_skip = skippable
+	super._init()
 
 
-func execute( _looping : bool, _dt : float ) -> RETURNTYPE:
-	wait_time = max( wait_time-_dt, 0 );
-	return RETURNTYPE.FINISHED if wait_time == 0 else RETURNTYPE.UNFINISHED;
+func _get_is_skippable() -> bool:
+	return can_skip
 
 
-func on_skip() -> void:
-	pass # nothing needs to be done on skipping this event
+func _process_event( delta: float, _is_looped: bool ) -> State:
+	wait_time = max( wait_time-delta, 0 )
+	return State.FINISHED if wait_time == 0 else State.UNFINISHED
