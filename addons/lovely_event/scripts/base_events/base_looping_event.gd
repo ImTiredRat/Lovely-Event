@@ -17,7 +17,7 @@ func _get_is_skippable() -> bool:
 	return true
 
 ## 
-@abstract func _process_event( delta: float, is_looped: bool ) -> State
+@abstract func _process_event( delta: float, is_looped: bool ) -> State;
 
 ## called when event is skipped
 func _on_skipped() -> void:

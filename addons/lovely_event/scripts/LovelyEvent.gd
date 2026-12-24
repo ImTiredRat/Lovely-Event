@@ -42,7 +42,7 @@ func _process( _dt : float ) -> void:
 	for event_id in queue_list:
 		var event_queue : EventQueue = queue_list[event_id]
 		if not event_queue.is_running and not event_queue.is_empty:
-			event_queue.update( _dt )
+			event_queue._update( _dt )
 
 ## queues the [param new_event] into the given [param event_queue].
 ## if no queue is given, calls [member LovelyEvent.default_queue_check] to
